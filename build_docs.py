@@ -20,6 +20,7 @@ IDS = {
     "简介": "intro", "它解决什么问题": "problems", "谁在用": "roles", "和聊天机器人的区别": "diff",
     "对话助手": "chat", "研判队列": "queue", "方案配置": "scheme", "着装人管理": "wearers",
     "值班台": "duty", "面料学堂": "fabric", "经营报告": "report", "管理后台": "admin",
+    "我的待办": "todo", "交期方案比较": "rush", "配置向导": "wizard", "近期更新": "updates",
     "三条线总览": "lines", "导购线": "sales", "打版定款线": "pattern", "经营分析线": "analysis", "AI 管理平台": "aiplat",
     "一张图看全": "arch", "工具、技能、守卫各管什么": "three", "八个业务服务": "services", "十三个技能": "skills",
     "六个守卫": "guards", "四层闸": "gates", "智能体的工作循环": "loop",

@@ -36,6 +36,10 @@
 <a href="#fabric" data-id="fabric">面料学堂</a>
 <a href="#report" data-id="report">经营报告</a>
 <a href="#admin" data-id="admin">管理后台</a>
+<a href="#todo" data-id="todo">我的待办</a>
+<a href="#rush" data-id="rush">交期方案比较</a>
+<a href="#wizard" data-id="wizard">配置向导</a>
+<a href="#updates" data-id="updates">近期更新</a>
 <div class="grp">三条业务线</div>
 <a href="#lines" data-id="lines">三条线总览</a>
 <a href="#sales" data-id="sales">导购线</a>
@@ -190,7 +194,36 @@
 <p class="intro">所有业务记录的家。AI 运营平台查到的每一个数字都来自这里。</p>
 <table><tr><th>要素</th><th>内容</th></tr><tr><td>场景</td><td>管理客户、订单、商品、会员、审批、知识库</td></tr><tr><td>谁用</td><td>全体员工</td></tr><tr><td>痛点</td><td>三家店各自建档；导出的名单带完整手机号</td></tr><tr><td>怎么解决</td><td>统一档案，按岗位授权。页面上手机号只显示后四位，导出操作有记录</td></tr><tr><td>输入</td><td>日常业务操作</td></tr><tr><td>输出</td><td>业务记录和审批结果</td></tr></table>
 
-<div class="pager"><a href="#report"><small>上一页</small>经营报告</a><a class="next" href="#lines"><small>下一页</small>三条线总览</a></div>
+<div class="pager"><a href="#report"><small>上一页</small>经营报告</a><a class="next" href="#todo"><small>下一页</small>我的待办</a></div>
+</article>
+<article class="doc" id="todo">
+<div class="crumb">功能说明</div>
+<h1>我的待办</h1>
+<table><tr><th>要素</th><th>内容</th></tr><tr><td>场景</td><td>上班第一件事想知道「今天轮到我的有哪些」</td></tr><tr><td>谁用</td><td>全体员工；店长、总部看到的更多</td></tr><tr><td>痛点</td><td>任务、审批、排班草稿、返修判责各有各的入口，要一个个点进去看</td></tr><tr><td>怎么解决</td><td>汇总成一页：每条写清为什么轮到你、什么时候截止，点一下跳回原来的入口去办。只汇总不改数据</td></tr><tr><td>输入</td><td>派给我的任务、到店提醒、待报工；店长和总部再加未分配的预约、超时的队列、我能批的审批、没发布的排班草稿、待判责的返修</td></tr><tr><td>输出</td><td>一张按人、按岗位生成的待办清单</td></tr></table>
+
+<div class="pager"><a href="#admin"><small>上一页</small>管理后台</a><a class="next" href="#rush"><small>下一页</small>交期方案比较</a></div>
+</article>
+<article class="doc" id="rush">
+<div class="crumb">功能说明</div>
+<h1>交期方案比较</h1>
+<table><tr><th>要素</th><th>内容</th></tr><tr><td>场景</td><td>客户的日子定了，算下来工期赶不上</td></tr><tr><td>谁用</td><td>顾问、店长</td></tr><tr><td>痛点</td><td>加急办法有好几种，每种能省几天要分别去问工坊</td></tr><tr><td>怎么解决</td><td>在订单的工艺文档页上直接比：换现货面料、加绣工、机缝替代、简化工艺，每种办法都重新算一遍工期，并排列出哪几种来得及。不报价格；算不了的会写明缺哪样数据</td></tr><tr><td>输入</td><td>订单的版型、面料、工艺和约定交期</td></tr><tr><td>输出</td><td>几种加急办法各自的预计完工日</td></tr></table>
+
+<div class="pager"><a href="#todo"><small>上一页</small>我的待办</a><a class="next" href="#wizard"><small>下一页</small>配置向导</a></div>
+</article>
+<article class="doc" id="wizard">
+<div class="crumb">功能说明</div>
+<h1>配置向导</h1>
+<table><tr><th>要素</th><th>内容</th></tr><tr><td>场景</td><td>运营同事要新开一份日报，或者调整派单规则</td></tr><tr><td>谁用</td><td>运营</td></tr><tr><td>痛点</td><td>原来要在画布上自己拼流程，不熟的人无从下手</td></tr><tr><td>怎么解决</td><td>日报和派单先各做了一个向导：按提示填空就生成流程，先发到测试环境试跑，看过结果再正式发布</td></tr><tr><td>输入</td><td>向导里填的选项</td></tr><tr><td>输出</td><td>一条可以试跑、可以发布的工作流</td></tr></table>
+
+<div class="pager"><a href="#rush"><small>上一页</small>交期方案比较</a><a class="next" href="#updates"><small>下一页</small>近期更新</a></div>
+</article>
+<article class="doc" id="updates">
+<div class="crumb">功能说明</div>
+<h1>近期更新</h1>
+<p class="intro">12 月上旬上线的几处改进，都是你用的时候感觉得到的变化：</p>
+<table><tr><th>改了什么</th><th>你会感觉到什么</th></tr><tr><td>商机提醒的效果漏斗</td><td>工作台上能看到推出去的浏览意向提醒走到了哪一步：派出、顾问有结论、联系上、客户想看、30 天内预约、30 天内下单。没满 30 天的会标「数还会涨」</td></tr><tr><td>问题单加观察期</td><td>修复发布后先观察 7 天（暂定值）。期间又收到同类意见，会自动转回处理中；观察期满、验证通过、发布没被撤回，才自动关闭</td></tr><tr><td>运行记录可以翻页</td><td>一次运行超过 200 步也能翻页看完，不再只显示前 200 步</td></tr><tr><td>智能体产出的文件会核对</td><td>智能体说「文件已生成」时，系统去登记和存储里核对文件真的在不在；核不到就当不在，不会误报交付成功</td></tr><tr><td>调岗、换店后重新确认</td><td>「点过一次就不再问」的确认记忆跟着岗位和门店走，调岗或换店后，第一次操作会再问一句</td></tr></table>
+
+<div class="pager"><a href="#wizard"><small>上一页</small>配置向导</a><a class="next" href="#lines"><small>下一页</small>三条线总览</a></div>
 </article>
 <article class="doc" id="lines">
 <div class="crumb">三条业务线</div>
@@ -204,7 +237,7 @@
 <h2>读和写怎么分布</h2>
 <ul><li>导购线的前三步基本只查不改；下单那一步是先预演；生产交付那一步写操作最密集。</li><li>打版定款线是带理由的单点修改，而且理由必须由版师本人给出。</li><li>经营分析线只查不改。</li></ul>
 
-<div class="pager"><a href="#admin"><small>上一页</small>管理后台</a><a class="next" href="#sales"><small>下一页</small>导购线</a></div>
+<div class="pager"><a href="#updates"><small>上一页</small>近期更新</a><a class="next" href="#sales"><small>下一页</small>导购线</a></div>
 </article>
 <article class="doc" id="sales">
 <div class="crumb">三条业务线</div>
