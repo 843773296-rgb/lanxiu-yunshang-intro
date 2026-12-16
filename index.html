@@ -7,7 +7,7 @@
 <meta name="description" content="店里的人用大白话问，智能体去查库、按固定口径算，给出带出处的答复；要动数据时 AI 出草稿、人签字。">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo-180.png">
-<link rel="stylesheet" href="style.css?v=store2">
+<link rel="stylesheet" href="style.css?v=interior1">
 </head>
 <body>
 
@@ -61,8 +61,41 @@
   <div class="wrap">
     <div class="eyebrow">消费者行为采集 · 模拟门店</div>
     <h2 class="h2" id="behavior-title">顾客在马面裙区停了很久，哪一款被拿起来了？</h2>
-    <p class="sub">俯视机位回答“哪里有人停留”，智能衣架回答“哪款被拿起”。店长可以对照两组汇总，决定去哪里看陈列、让导购带哪款做讲解。</p>
+    <p class="sub">从入口往里看，左侧是裙装与上装，绕过簪钗柜就是礼服岛，右手边是接待桌。点选场景标记，了解店长和导购分别能用到哪些信息。</p>
+    <div class="inside">
+      <div class="scene" role="group" aria-label="入口平视场景，选择陈列或接待位置">
+        <img src="assets/boutique-interior.jpg" width="1672" height="941" loading="lazy" decoding="async" alt="站在汉服店入口，左侧弧形裙装架沿窗延伸，正前方是簪钗柜与婚服岛，月洞门后可见庭院。右侧是弧形收银台、接待桌和两间试衣间。">
+        <button type="button" aria-pressed="true" style="left:12%;top:58%" data-info="给马面裙绑定 RFID 标签。样衣离开感应位置又放回，设备按款汇总拿取次数。理货也可能触发，需先核实。">裙装</button>
+        <button type="button" aria-pressed="false" style="left:26%;top:33%" data-info="褙子与襦衫分架陈列。可通过区域计时了解顾客在哪一带停留，再核查衣架间距和陈列顺序。">上装</button>
+        <button type="button" aria-pressed="false" style="left:50%;top:44%" data-info="两套礼服相邻摆放。区域驻足只能说明有人停留，无法据此确认看的是哪一套。视线估计尚未启用。">礼服岛</button>
+        <button type="button" aria-pressed="false" style="left:75%;top:39%" data-info="顾客同意后，导购可用 Pad 对比款式，记录前台展示时间和回看次数。此处不设采集机位。">Pad 接待</button>
+      </div>
+      <div class="scene-caption" aria-live="polite"><strong>裙装</strong><span>给马面裙绑定 RFID 标签。样衣离开感应位置又放回，设备按款汇总拿取次数。理货也可能触发，需先核实。</span></div>
+      <small>按门店布局生成的入口视角示意 · 标记表示业务场景，非实测点位</small>
+    </div>
     <div class="store-demo">
+      <div class="tech-panel">
+        <strong>门店里的三种感知技术</strong>
+        <p>以下为候选技术方案。当前用离线汇总验证统计规则，未接入实物设备。</p>
+        <dl class="store-tech">
+          <dt>区域驻足 · TI 毫米波人员检测方案</dt>
+          <dd>在入口或裙装区部署毫米波雷达，根据人员位置变化统计区域停留。设备端按区域累计时长，可作为顶视相机的替代方案。站在衣架前，也可能只是在等人。 <a href="https://dev.ti.com/tirex/explore/node?node=A__AA8FbaBnvMp2pKkaZx6NVQ__radar_toolbox__1AslXXD__LATEST" target="_blank" rel="noopener noreferrer">TI 方案 ↗</a></dd>
+          <dt>商品离架 · Nexmosphere RFID 商品拿取感应方案</dt>
+          <dd>为样衣绑定 RFID 标签。在指定展位用天线与 XR-DR1 读写模块识别标签离开和放回，按款去重统计。导购理货也会触发，不能直接算作试穿。 <a href="https://www.nexmosphere.com/products/xrdr1" target="_blank" rel="noopener noreferrer">设备说明 ↗</a></dd>
+          <dt>视线方向 · Gaze Estimation</dt>
+          <dd>仅作研究，尚未启用。在自愿参与的专用体验位，可根据眼部图像和头部姿态估计视线方向。需要现场标定才能区分相邻展位，普通顶视机位无法确认顾客在看哪件衣服。 <a href="https://docs.openvino.ai/2023.3/omz_models_model_gaze_estimation_adas_0002.html" target="_blank" rel="noopener noreferrer">模型原理 ↗</a></dd>
+        </dl>
+      </div>
+    </div>
+    <dl class="store-tech touchpoints">
+        <dt>线上选款 · 小程序事件记录</dt>
+        <dd>通过商品详情页进入、离开、收藏和加购事件了解线上关注点，帮助门店选出值得备样的款式。</dd>
+        <dt>到店对比 · Pad 前台计时</dt>
+        <dd>顾客同意后，按款记录展示时长和回看次数。切后台或闲置时停止计时，方便导购回顾讲解过的款式。展示时长不能代表注视时长。</dd>
+        <dt>需求核实 · 大模型提取 + 导购确认</dt>
+        <dd>从沟通记录提取穿着场合、款式偏好等候选需求，由导购核实。比如先问“是想对比裙长，还是想看刺绣细节？”再决定推荐哪一款。</dd>
+    </dl>
+    <details class="plan-reference"><summary>对照门店结构与四个模拟机位</summary>
       <div class="store-plan">
         <div class="plan-head"><strong>门店俯视图</strong><span>点选机位查看统计范围</span><button type="button" class="plan-zoom" aria-expanded="false">放大图纸</button></div>
         <div class="plan-grid" role="group" aria-label="汉服门店平面图，选择四个模拟机位之一">
@@ -134,25 +167,20 @@
         <div class="plan-result" aria-live="polite" aria-atomic="true"><strong>CAM02 · A01 · 裙装与橱窗</strong><p>弧形橱窗陈列马面裙，斜架摆放百迭裙和齐胸裙。停留满 3 秒计入，满 60 秒另计长停留。具体哪款被拿起，另查衣架日报。</p></div>
         <div class="plan-note">四个机位仅模拟垂直俯视。试衣、接待、收银及独立配饰柜不设机位。采用模拟日报，未连接实物设备。</div>
       </div>
-      <dl class="store-tech">
-        <dt>上架与拿取 · RFID 射频识别 + 智能衣架</dt>
-        <dd>上架时，把每件衣服的电子标签绑定到款号。衣架检测到离架后，设备结合标签读数识别款式，去重后按款汇总拿取次数。店员整理也会触发，不能当作试穿。</dd>
-        <dt>进店与驻足 · 顶视相机 + 区域计时</dt>
-        <dd>按陈列区划定统计范围，设备端计算有效驻足次数、总时长和长停留次数。店长据此复查动线。系统只接收区域汇总，不接收视频和个人轨迹。</dd>
-        <dt>线上选款 · 小程序事件记录</dt>
-        <dd>通过商品详情页进入、离开、收藏和加购事件了解线上关注点，帮助门店选出值得备样的款式。</dd>
-        <dt>到店对比 · Pad 前台计时</dt>
-        <dd>顾客同意后，按款记录展示时长和回看次数。切后台或闲置时停止计时，方便导购回顾讲解过的款式。展示时长不能代表注视时长。</dd>
-        <dt>需求核实 · 大模型提取 + 导购确认</dt>
-        <dd>从沟通记录提取穿着场合、款式偏好等候选需求，由导购核实。比如先问“是想对比裙长，还是想看刺绣细节？”再决定推荐哪一款。</dd>
-      </dl>
-    </div>
-    <div class="store-rule"><span>眼动追踪仅为研究方向。示意中不采集人脸或视线，不把区域驻足和商品拿取拼成个人轨迹。</span><a href="docs.html#behavior">查看采集规则 →</a></div>
+    </details>
+    <div class="store-rule"><span>只对照区域和款式汇总。示意中不采集人脸或视线，不把驻足和拿取拼成个人轨迹。</span><a href="docs.html#behavior">查看采集规则 →</a></div>
   </div>
 </section>
 <script>
 (() => {
   const panel = document.querySelector('#behavior');
+  const scenes = panel.querySelectorAll('.scene button');
+  const caption = panel.querySelector('.scene-caption');
+  scenes.forEach(btn=>btn.addEventListener('click',()=>{
+    scenes.forEach(v=>v.setAttribute('aria-pressed',String(v===btn)));
+    caption.querySelector('strong').textContent=btn.textContent;
+    caption.querySelector('span').textContent=btn.dataset.info;
+  }));
   const zoom = panel.querySelector('.plan-zoom');
   const grid = panel.querySelector('.plan-grid');
   const viewport = document.createElement('div');

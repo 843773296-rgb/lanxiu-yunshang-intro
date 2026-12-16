@@ -318,3 +318,23 @@ footer .links { display: flex; gap: 24px; }
 .plan-grid{margin-inline:auto}
 @media(max-width:540px){.plan-head{font-size:14px}.plan-head span{font-size:12px}.plan-viewport{margin-inline:-10px}}
 @media(max-width:365px){.plan-head span{width:100%;order:3}.plan-grid:not(.zoomed .plan-grid) .spot{min-height:20px;font-size:9px;padding:1px 3px}}
+
+/* 店内入口视角与原始机位对照 */
+.inside{margin-top:28px}.inside small{display:block;color:#656c69;margin-top:8px;font-size:13px}
+.scene{position:relative;overflow:hidden;border-radius:16px;background:#eee7db}
+.scene img{display:block;width:100%;height:auto}
+.scene button{display:flex;align-items:center;gap:6px;position:absolute;transform:translate(-50%,-50%);color:white;white-space:nowrap;background:#251c14d9;border:1px solid #fff9;border-radius:30px;font:500 clamp(12px,1.3vw,16px)/1.4 var(--font);padding:7px 13px;cursor:pointer;box-shadow:0 2px 6px #1e0f0b55}
+.scene button:before{content:'';border-radius:100%;width:7px;height:7px;background:#fff}
+.scene button[aria-pressed=true],.scene button:hover{background:#006452;border-color:white;box-shadow:0 0 0 4px #ffffff42}
+.scene button:focus-visible{outline:3px solid white;outline-offset:3px}
+.scene-caption{display:flex;align-items:baseline;gap:18px;margin-top:12px;background:#eff7f4;padding:16px 20px;border-radius:12px;color:#23483f;font-size:15px;line-height:1.75}
+.scene-caption strong{flex-shrink:0;color:#006452}
+#behavior .store-demo{display:block;margin-top:28px}
+.tech-panel strong{font-size:21px}.tech-panel p{margin:8px 0 20px;font-size:14px;line-height:1.65;color:#645441}
+.tech-panel a{font-weight:600;color:#006452;white-space:nowrap}
+#behavior .store-tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 26px;padding-top:22px;border-top:1px solid var(--border)}
+#behavior .store-tech dt{grid-row:1}#behavior .store-tech dd:not(:last-child){border:0}
+.plan-reference summary{font-weight:600;cursor:pointer;color:#006452;padding:12px 0}.plan-reference .store-plan{max-width:900px;margin:auto}
+@media(max-width:800px){#behavior .store-tech{display:block}.store-plan{padding:12px}.plan-viewport{margin-inline:0}
+.scene-caption{display:block;padding:12px;font-size:14px}.scene-caption strong{margin-right:8px}
+.scene button{padding:5px 7px;font-size:11px;gap:3px}.scene button:before{width:5px;height:5px}.scene{border-radius:10px}}
