@@ -7,7 +7,7 @@
 <meta name="description" content="店里的人用大白话问，智能体去查库、按固定口径算，给出带出处的答复；要动数据时 AI 出草稿、人签字。">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo-180.png">
-<link rel="stylesheet" href="style.css?v=store1">
+<link rel="stylesheet" href="style.css?v=store2">
 </head>
 <body>
 
@@ -64,16 +64,75 @@
     <p class="sub">俯视机位回答“哪里有人停留”，智能衣架回答“哪款被拿起”。店长可以对照两组汇总，决定去哪里看陈列、让导购带哪款做讲解。</p>
     <div class="store-demo">
       <div class="store-plan">
-        <div class="plan-head"><strong>门店俯视图</strong><span>点选机位查看统计范围</span></div>
-        <div class="plan-grid" role="group" aria-label="四个模拟机位，各自垂直向下覆盖对应区域">
-          <button type="button" class="spot tops" aria-pressed="false" data-desc="只看褙子区的驻足次数和时长。若停留集中在通道边，先检查通行和排队情况。"><span>CAM03</span><i></i>A02 · 褙子</button>
-          <button type="button" class="spot gown" aria-pressed="false" data-desc="俯拍中央礼服岛，统计满 60 秒的长停留。多人围看时也不能据此锁定某件礼服。"><span>CAM04</span><i></i>A03 · 礼服</button>
-          <button type="button" class="spot skirt" aria-pressed="true" data-desc="俯拍马面裙区。停留满 3 秒才计入，满 60 秒另计一次长停留。具体哪款被拿起，另查衣架日报。"><span>CAM02</span><i></i>A01 · 马面裙</button>
-          <button type="button" class="spot door" aria-pressed="false" data-desc="机位向下覆盖入口内侧。快速经过不计入驻足，等人也会产生停留，不能用驻足次数代替进店人数。"><span>CAM01</span><i></i>E01 · 入口</button>
-          <div class="quiet"><span>试衣间</span><span>Pad 接待</span><span>收银台</span><small>无机位</small></div>
+        <div class="plan-head"><strong>门店俯视图</strong><span>点选机位查看统计范围</span><button type="button" class="plan-zoom" aria-expanded="false">放大图纸</button></div>
+        <div class="plan-grid" role="group" aria-label="汉服门店平面图，选择四个模拟机位之一">
+          <svg viewBox="0 0 800 548" xmlns="http://www.w3.org/2000/svg" aria-labelledby="plan-name plan-detail" role="img">
+            <title id="plan-name">异形转角门店与陈列平面</title>
+            <desc id="plan-detail">入口在下方中间。沿左侧弧形橱窗陈列裙装和上装，庭院边设礼服岛。右侧为试衣间、接待与收银。可绕中央展台通行。</desc>
+            <defs>
+              <pattern id="slats" width="9" height="24" patternUnits="userSpaceOnUse"><path d="M1 3L6 21" stroke="#718681" stroke-width="1.5" /></pattern>
+              <pattern id="glass" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#718681" stroke-width=".7"/></pattern>
+              <g id="rail"><rect width="114" height="24" rx="3" fill="url(#slats)"/><path d="M-2 12H116M0 1V23M114 1V23" stroke-width="2.4"/></g>
+              <g id="seat"><rect width="39" height="35" rx="9"/><path d="M5 31V10Q5 5 10 5H29Q34 5 34 10V31"/></g>
+              <g id="form"><circle r="18"/><ellipse rx="13" ry="6"/><circle r="5" fill="white"/></g>
+              <g id="tree"><circle r="25" stroke-dasharray="2 4"/><path d="M0 0Q-42 -4 -16 -18Q-1 -24 0 0Q1 -32 18 -15Q27 0 0 0Q33 1 17 18Q0 30 0 0Q-1 35 -18 15Q-27 4 0 0Z"/></g>
+              <g id="room"><path d="M0 0V94H8M85 0V94H76" stroke-width="3"/><path d="M8 94q4 -7 8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0"/><path d="M16 8H69M16 11H69"/><circle cx="66" cy="72" r="9"/></g>
+            </defs>
+            <g stroke="#445954" stroke-width="4" fill="white">
+              <path d="M350 484L310 521C132 490 22 397 22 257Q21 60 286 21L312 21Q326 133 461 105Q522 92 546 31L740 31V206L782 248L751 417L626 493L549 462L469 516L440 484"/>
+              <path d="M310 521C132 490 22 397 22 257Q21 60 286 21M549 462L469 516" stroke="white" stroke-width="6"/>
+            </g>
+            <g fill="none" stroke="#718681" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <!-- 曲面玻璃、转角橱窗与双扇门 -->
+              <path d="M310 521C132 490 22 397 22 257Q21 60 286 21M310 514C138 482 29 397 29 257Q29 68 286 28M549 462L469 516M544 459L470 509M310 521L350 484V439M440 439V484L469 516"/>
+              <path d="M350 439A45 45 0 0 1 395 484A45 45 0 0 1 440 439" stroke-dasharray="3 4"/>
+              <path d="M395 528V495m-6 7 6 -7 6 7" stroke-width="2"/>
+              <!-- 环绕庭院的主岛、斜挂和靠墙高挂 -->
+              <use href="#tree" transform="translate(378 53) scale(1.3)"/>
+              <use href="#tree" transform="translate(488 54) scale(.8)"/>
+              <use href="#rail" transform="translate(156 73) rotate(-17)"/>
+              <use href="#rail" transform="translate(37 243) rotate(-66) scale(.85 1)"/>
+              <use href="#rail" transform="translate(137 192) rotate(-26)"/>
+              <use href="#rail" transform="translate(86 258) rotate(17) scale(.68 .87)"/>
+              <use href="#rail" transform="translate(103 387) rotate(32) scale(.50 .77)"/>
+              <use href="#rail" transform="translate(240 317) rotate(68) scale(.8 1)"/>
+              <path d="M160 447Q218 487 298 497L301 466Q238 460 180 422Z"/>
+              <use href="#form" transform="translate(194 447) scale(.72)"/><use href="#form" transform="translate(236 465) scale(.72)"/><use href="#form" transform="translate(275 476) scale(.72)"/>
+              <ellipse cx="388" cy="190" rx="95" ry="59"/><ellipse cx="388" cy="190" rx="88" ry="52"/>
+              <use href="#form" transform="translate(362 177) rotate(22)"/><use href="#form" transform="translate(414 177) rotate(-22)"/>
+              <use href="#rail" transform="translate(520 147) rotate(68) scale(.72 1)"/>
+              <rect x="323" y="338" width="130" height="48" rx="24"/><rect x="329" y="344" width="118" height="36" rx="18"/>
+              <g transform="translate(507 296) rotate(-24)"><rect width="48" height="83" rx="7"/><path d="M7 10H41M7 73H41"/></g>
+              <!-- 后场试衣、接待座椅、取货柜与收银 -->
+              <use href="#room" x="555" y="32"/><use href="#room" x="640" y="32"/>
+              <path d="M556 151H700" stroke-width="4"/>
+              <use href="#seat" transform="translate(607 199) rotate(-27)"/><use href="#seat" transform="translate(685 182) rotate(28)"/>
+              <circle cx="663" cy="241" r="26"/><circle cx="663" cy="241" r="20"/>
+              <rect x="654" y="231" width="17" height="13" rx="2"/>
+              <path d="M770 252L744 253L727 333L754 338Z" fill="url(#glass)"/>
+              <path d="M601 359Q647 416 719 367L732 395Q632 457 573 379Z"/><rect x="643" y="393" width="26" height="16" rx="2"/>
+              <use href="#tree" transform="translate(564 425) scale(.86)"/><use href="#tree" transform="translate(287 100) scale(.64)"/>
+              <use href="#tree" transform="translate(80 340) scale(.7)"/>
+            </g>
+            <g class="plan-type" text-anchor="middle" fill="#344b45">
+              <text x="433" y="63">庭院</text>
+              <text x="225" y="106">褙子</text><text x="103" y="210">襦衫</text><text x="215" y="230">大袖衫</text>
+              <text x="129" y="249">圆领袍</text><text x="388" y="225">婚服 · 礼服</text>
+              <text x="502" y="239">云肩</text><text x="502" y="267">披帛</text>
+              <text x="127" y="374">马面裙</text><text x="206" y="398">百迭裙</text><text x="265" y="434">齐胸裙</text>
+              <text x="388" y="369">簪钗 · 玉佩</text><text x="545" y="332" transform="rotate(-24 545 332)">绣鞋</text>
+              <text x="598" y="87">试衣</text><text x="682" y="87">试衣</text>
+              <text x="660" y="298">Pad 接待</text><text x="666" y="368">收银</text>
+              <text x="395" y="475">入口</text>
+            </g>
+          </svg>
+          <button type="button" class="spot tops" aria-pressed="false" aria-label="CAM03 上装区" data-title="A02 · 上装与男装" data-desc="靠墙陈列褙子、襦衫，斜架搭配大袖衫和圆领袍。机位只计本区驻足。若通道停留偏多，先检查衣架间距。">CAM03</button>
+          <button type="button" class="spot gown" aria-pressed="false" aria-label="CAM04 礼服岛" data-title="A03 · 婚服与礼服" data-desc="婚服模特面向入口，侧架搭配云肩和披帛。统计礼服岛周围的长停留，多人围看也无法判断某个人在看哪件。">CAM04</button>
+          <button type="button" class="spot skirt" aria-pressed="true" aria-label="CAM02 裙装区" data-title="A01 · 裙装与橱窗" data-desc="弧形橱窗陈列马面裙，斜架摆放百迭裙和齐胸裙。停留满 3 秒计入，满 60 秒另计长停留。具体哪款被拿起，另查衣架日报。">CAM02</button>
+          <button type="button" class="spot door" aria-pressed="false" aria-label="CAM01 入口" data-title="E01 · 斜切入口" data-desc="入口留出缓冲区，进门可向左逛裙装或绕主岛看礼服。等人也会产生停留，不能用驻足次数代替进店人数。">CAM01</button>
         </div>
-        <div class="plan-result" aria-live="polite" aria-atomic="true"><strong>CAM02 · A01 · 马面裙</strong><p>俯拍马面裙区。停留满 3 秒才计入，满 60 秒另计一次长停留。具体哪款被拿起，另查衣架日报。</p></div>
-        <div class="plan-note">四个机位均为垂直俯视示意。设备接入采用模拟日报，未连接真实摄像头或读写器。</div>
+        <div class="plan-result" aria-live="polite" aria-atomic="true"><strong>CAM02 · A01 · 裙装与橱窗</strong><p>弧形橱窗陈列马面裙，斜架摆放百迭裙和齐胸裙。停留满 3 秒计入，满 60 秒另计长停留。具体哪款被拿起，另查衣架日报。</p></div>
+        <div class="plan-note">四个机位仅模拟垂直俯视。试衣、接待、收银及独立配饰柜不设机位。采用模拟日报，未连接实物设备。</div>
       </div>
       <dl class="store-tech">
         <dt>上架与拿取 · RFID 射频识别 + 智能衣架</dt>
@@ -94,11 +153,23 @@
 <script>
 (() => {
   const panel = document.querySelector('#behavior');
+  const zoom = panel.querySelector('.plan-zoom');
+  const grid = panel.querySelector('.plan-grid');
+  const viewport = document.createElement('div');
+  viewport.className = 'plan-viewport';
+  grid.before(viewport);
+  viewport.append(grid);
+  zoom.addEventListener('click', () => {
+    const wide = viewport.classList.toggle('zoomed');
+    zoom.setAttribute('aria-expanded', String(wide));
+    zoom.textContent = wide ? '还原图纸' : '放大图纸';
+    viewport.scrollLeft = wide ? (grid.offsetWidth - viewport.clientWidth) / 2 : 0;
+  });
   const spots = panel.querySelectorAll('.spot');
   const result = panel.querySelector('.plan-result');
   for (const spot of spots) spot.addEventListener('click', () => {
     for (const item of spots) item.setAttribute('aria-pressed', String(item === spot));
-    result.querySelector('strong').textContent = spot.querySelector('span').textContent + ' · ' + spot.lastChild.textContent.trim();
+    result.querySelector('strong').textContent = spot.textContent + ' · ' + spot.dataset.title;
     result.querySelector('p').textContent = spot.dataset.desc;
   });
 })();
