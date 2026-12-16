@@ -7,7 +7,7 @@
 <meta name="description" content="店里的人用大白话问，智能体去查库、按固定口径算，给出带出处的答复；要动数据时 AI 出草稿、人签字。">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo-180.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=store1">
 </head>
 <body>
 
@@ -41,6 +41,7 @@
     <p class="lead">澜绣云裳是汉服定制门店的 AI 运营平台。店里的人用大白话提问，智能体查业务库、按固定口径计算，答复带着出处回来。要改数据时，AI 只出草稿，由人签字。</p>
     <div class="actions">
       <a class="btn btn-dark" href="docs.html">查看功能文档</a>
+      <a class="btn btn-line" href="#behavior">看门店采集示意</a>
     </div>
     <a class="hero-link" href="#features">看四个核心功能</a>
     <p class="fine">当前为演示版本：品牌为虚构，数据为模拟数据，尚未上线</p>
@@ -55,6 +56,53 @@
     </div>
   </div>
 </section>
+
+<section class="block" id="behavior" aria-labelledby="behavior-title">
+  <div class="wrap">
+    <div class="eyebrow">消费者行为采集 · 模拟门店</div>
+    <h2 class="h2" id="behavior-title">顾客在马面裙区停了很久，哪一款被拿起来了？</h2>
+    <p class="sub">俯视机位回答“哪里有人停留”，智能衣架回答“哪款被拿起”。店长可以对照两组汇总，决定去哪里看陈列、让导购带哪款做讲解。</p>
+    <div class="store-demo">
+      <div class="store-plan">
+        <div class="plan-head"><strong>门店俯视图</strong><span>点选机位查看统计范围</span></div>
+        <div class="plan-grid" role="group" aria-label="四个模拟机位，各自垂直向下覆盖对应区域">
+          <button type="button" class="spot tops" aria-pressed="false" data-desc="只看褙子区的驻足次数和时长。若停留集中在通道边，先检查通行和排队情况。"><span>CAM03</span><i></i>A02 · 褙子</button>
+          <button type="button" class="spot gown" aria-pressed="false" data-desc="俯拍中央礼服岛，统计满 60 秒的长停留。多人围看时也不能据此锁定某件礼服。"><span>CAM04</span><i></i>A03 · 礼服</button>
+          <button type="button" class="spot skirt" aria-pressed="true" data-desc="俯拍马面裙区。停留满 3 秒才计入，满 60 秒另计一次长停留。具体哪款被拿起，另查衣架日报。"><span>CAM02</span><i></i>A01 · 马面裙</button>
+          <button type="button" class="spot door" aria-pressed="false" data-desc="机位向下覆盖入口内侧。快速经过不计入驻足，等人也会产生停留，不能用驻足次数代替进店人数。"><span>CAM01</span><i></i>E01 · 入口</button>
+          <div class="quiet"><span>试衣间</span><span>Pad 接待</span><span>收银台</span><small>无机位</small></div>
+        </div>
+        <div class="plan-result" aria-live="polite" aria-atomic="true"><strong>CAM02 · A01 · 马面裙</strong><p>俯拍马面裙区。停留满 3 秒才计入，满 60 秒另计一次长停留。具体哪款被拿起，另查衣架日报。</p></div>
+        <div class="plan-note">四个机位均为垂直俯视示意。设备接入采用模拟日报，未连接真实摄像头或读写器。</div>
+      </div>
+      <dl class="store-tech">
+        <dt>上架与拿取 · RFID 射频识别 + 智能衣架</dt>
+        <dd>上架时，把每件衣服的电子标签绑定到款号。衣架检测到离架后，设备结合标签读数识别款式，去重后按款汇总拿取次数。店员整理也会触发，不能当作试穿。</dd>
+        <dt>进店与驻足 · 顶视相机 + 区域计时</dt>
+        <dd>按陈列区划定统计范围，设备端计算有效驻足次数、总时长和长停留次数。店长据此复查动线。系统只接收区域汇总，不接收视频和个人轨迹。</dd>
+        <dt>线上选款 · 小程序事件记录</dt>
+        <dd>通过商品详情页进入、离开、收藏和加购事件了解线上关注点，帮助门店选出值得备样的款式。</dd>
+        <dt>到店对比 · Pad 前台计时</dt>
+        <dd>顾客同意后，按款记录展示时长和回看次数。切后台或闲置时停止计时，方便导购回顾讲解过的款式。展示时长不能代表注视时长。</dd>
+        <dt>需求核实 · 大模型提取 + 导购确认</dt>
+        <dd>从沟通记录提取穿着场合、款式偏好等候选需求，由导购核实。比如先问“是想对比裙长，还是想看刺绣细节？”再决定推荐哪一款。</dd>
+      </dl>
+    </div>
+    <div class="store-rule"><span>眼动追踪仅为研究方向。示意中不采集人脸或视线，不把区域驻足和商品拿取拼成个人轨迹。</span><a href="docs.html#behavior">查看采集规则 →</a></div>
+  </div>
+</section>
+<script>
+(() => {
+  const panel = document.querySelector('#behavior');
+  const spots = panel.querySelectorAll('.spot');
+  const result = panel.querySelector('.plan-result');
+  for (const spot of spots) spot.addEventListener('click', () => {
+    for (const item of spots) item.setAttribute('aria-pressed', String(item === spot));
+    result.querySelector('strong').textContent = spot.querySelector('span').textContent + ' · ' + spot.lastChild.textContent.trim();
+    result.querySelector('p').textContent = spot.dataset.desc;
+  });
+})();
+</script>
 
 <section class="block" id="pain">
   <div class="wrap">

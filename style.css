@@ -289,3 +289,30 @@ footer .links { display: flex; gap: 24px; }
   html { scroll-behavior: auto; }
   .btn, .mini, a.card, a.fact { transition: none; }
 }
+
+/* 模拟门店与采集技术 */
+.store-demo{display:grid;grid-template-columns:1.04fr 1fr;gap:4%;margin-top:32px;align-items:start}
+.store-plan{padding:24px;border:1px solid var(--border);border-radius:20px;background:#f8faf9}
+.plan-head,.store-rule{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.plan-head span,.plan-note,.store-rule{font-size:13px;color:#596967;line-height:1.75}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr .74fr;grid-template-rows:repeat(2,147px);grid-template-areas:"tops gown quiet" "skirt door quiet";margin:18px 0 0;padding:9px;gap:7px;border:3px solid #485c57;border-radius:12px;background:white;position:relative}
+.plan-grid::after{content:"";position:absolute;bottom:-3px;left:45%;width:19%;height:4px;background:white}
+.spot{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;border:1px dashed #bbd4cc;background:#f1f8f6;color:#214e45;border-radius:9px;cursor:pointer;font:500 14px/1.35 var(--font);padding:4px}
+.spot:hover{border-color:#006c5a}.spot:focus-visible{outline:3px solid #b67f26;outline-offset:1px}
+.spot[aria-pressed=true]{background:#d2f6eb;border:2px solid #00705c}
+.spot span{display:inline-flex;align-items:center;gap:5px;font:600 11px/1.6 monospace;letter-spacing:.5px}
+.spot span::before{content:"";border:3px double currentColor;width:5px;height:5px;border-radius:50%}
+.spot[aria-pressed=true] span{background:#006452;color:white;border-radius:16px;padding:2px 9px}
+.spot i{width:64%;height:24px;background:repeating-linear-gradient(90deg,#bd9262 0 4%,transparent 4% 8%,#cf8057 8% 12%,transparent 12% 16%,#799c97 16% 20%,transparent 20% 24%);border-block:3px solid white;box-shadow:0 0 0 1px #b7c8c0;border-radius:3px}
+.tops{grid-area:tops}.skirt{grid-area:skirt}.gown{grid-area:gown}.door{grid-area:door}
+.gown i{border-radius:50%;width:52px;background:#d9aa84;outline:1px dashed #be9869;outline-offset:4px}
+.door i{width:16px;height:16px;box-shadow:none;background:none;border:solid currentColor;border-width:2px 2px 0 0;transform:translateY(4px) rotate(-45deg)}
+.quiet{grid-area:quiet;display:grid;gap:6px;grid-template-rows:1.4fr 1fr 1fr auto;text-align:center;padding:6px;background:#f7f4ed;color:#635b4c;font-size:13px;border-radius:8px}
+.quiet span{display:grid;place-items:center;border:1px solid #dfdacd;border-radius:4px;background:#fffcf5}
+.plan-result{margin:18px 0 10px;font-size:14px;line-height:1.75;color:#204e42}
+.plan-result p{margin:4px 0;min-height:5.25em}
+.store-tech{margin:0}.store-tech dt{font-size:17px;font-weight:600;line-height:1.55}.store-tech dd{margin:6px 0 16px;color:#545c5a;font-size:14px;line-height:1.8}
+.store-tech dd:not(:last-child){padding-bottom:16px;border-bottom:1px solid var(--border)}
+.store-rule{margin-top:18px;padding:16px 20px;background:var(--brand-50);border-radius:12px}.store-rule a{color:#006452;font-weight:600}
+@media(max-width:900px){.store-demo{grid-template-columns:1fr;gap:28px}.plan-result p{min-height:0}}
+@media(max-width:540px){.store-plan{padding:12px}.plan-grid{gap:4px;padding:5px;grid-template-rows:repeat(2,120px)}.spot,.quiet{font-size:12px;padding:2px}.spot[aria-pressed=true] span{padding:2px 4px}.plan-head{gap:2px}.store-tech dt{font-size:16px}}
