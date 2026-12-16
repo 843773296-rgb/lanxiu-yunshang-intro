@@ -7,7 +7,7 @@
 <meta name="description" content="店里的人用大白话问，智能体去查库、按固定口径算，给出带出处的答复；要动数据时 AI 出草稿、人签字。">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo-180.png">
-<link rel="stylesheet" href="style.css?v=interior1">
+<link rel="stylesheet" href="style.css?v=collection">
 </head>
 <body>
 
@@ -60,18 +60,21 @@
 <section class="block" id="behavior" aria-labelledby="behavior-title">
   <div class="wrap">
     <div class="eyebrow">消费者行为采集 · 模拟门店</div>
-    <h2 class="h2" id="behavior-title">顾客在马面裙区停了很久，哪一款被拿起来了？</h2>
-    <p class="sub">从入口往里看，左侧是裙装与上装，绕过簪钗柜就是礼服岛，右手边是接待桌。点选场景标记，了解店长和导购分别能用到哪些信息。</p>
+    <h2 class="h2" id="behavior-title">从马面裙到圆领袍，哪一架更值得调整？</h2>
+    <p class="sub">左侧弧窗前是女装，沿窗向内是男装。正中的礼服岛将新娘裙褂和新郎喜袍成套陈列。点选店内标记，了解各区的采集方式。</p>
     <div class="inside">
-      <div class="scene" role="group" aria-label="入口平视场景，选择陈列或接待位置">
-        <img src="assets/boutique-interior.jpg" width="1672" height="941" loading="lazy" decoding="async" alt="站在汉服店入口，左侧弧形裙装架沿窗延伸，正前方是簪钗柜与婚服岛，月洞门后可见庭院。右侧是弧形收银台、接待桌和两间试衣间。">
-        <button type="button" aria-pressed="true" style="left:12%;top:58%" data-info="给马面裙绑定 RFID 标签。样衣离开感应位置又放回，设备按款汇总拿取次数。理货也可能触发，需先核实。">裙装</button>
-        <button type="button" aria-pressed="false" style="left:26%;top:33%" data-info="褙子与襦衫分架陈列。可通过区域计时了解顾客在哪一带停留，再核查衣架间距和陈列顺序。">上装</button>
-        <button type="button" aria-pressed="false" style="left:50%;top:44%" data-info="两套礼服相邻摆放。区域驻足只能说明有人停留，无法据此确认看的是哪一套。视线估计尚未启用。">礼服岛</button>
+      <div class="scene" role="group" aria-label="入口平视场景，选择女装、男装、婚服或接待位置">
+        <img src="assets/boutique-interior.jpg?v=collection" width="1672" height="941" loading="lazy" decoding="async" alt="无人汉服店。左前方是多色绣花女裙与短衫，向内是藏青圆领袍和松绿交领长衫。月洞门前成对陈列男女婚服。中间为簪钗柜，右侧有接待桌、收银台和绣鞋与男靴。">
+        <button type="button" aria-pressed="true" style="left:11%;top:61%" data-info="绣花马面裙、百迭裙与短衫分架陈列。用 RFID 标签区分款式，记录拿取和放回。店员整理也会触发，需要核实。">女装</button>
+        <button type="button" aria-pressed="false" style="left:28%;top:31%" data-info="藏青圆领袍与松绿交领长衫搭配革带和玉佩。若这一带停留较多，可对照具体款式的拿取次数，检查展示高度和尺码。">男装</button>
+        <button type="button" aria-pressed="false" style="left:50%;top:45%" data-info="女款绣花婚服与男款喜袍在同一展台。区域驻足只表明有人停留，无法确定看的是哪一套。视线估计尚未启用。">婚服</button>
         <button type="button" aria-pressed="false" style="left:75%;top:39%" data-info="顾客同意后，导购可用 Pad 对比款式，记录前台展示时间和回看次数。此处不设采集机位。">Pad 接待</button>
       </div>
-      <div class="scene-caption" aria-live="polite"><strong>裙装</strong><span>给马面裙绑定 RFID 标签。样衣离开感应位置又放回，设备按款汇总拿取次数。理货也可能触发，需先核实。</span></div>
-      <small>按门店布局生成的入口视角示意 · 标记表示业务场景，非实测点位</small>
+      <div class="scene-caption" aria-live="polite"><strong>女装</strong><span>绣花马面裙、百迭裙与短衫分架陈列。用 RFID 标签区分款式，记录拿取和放回。店员整理也会触发，需要核实。</span></div>
+      <div class="scene-tools"><small>按门店布局生成的入口视角示意，非实测点位</small>
+        <button type="button" class="scene-toggle" aria-pressed="false">隐藏标记</button>
+        <a href="assets/boutique-interior.jpg?v=collection" target="_blank" rel="noopener">查看原图 ↗</a>
+      </div>
     </div>
     <div class="store-demo">
       <div class="tech-panel">
@@ -159,12 +162,12 @@
               <text x="395" y="475">入口</text>
             </g>
           </svg>
-          <button type="button" class="spot tops" aria-pressed="false" aria-label="CAM03 上装区" data-title="A02 · 上装与男装" data-desc="靠墙陈列褙子、襦衫，斜架搭配大袖衫和圆领袍。机位只计本区驻足。若通道停留偏多，先检查衣架间距。">CAM03</button>
-          <button type="button" class="spot gown" aria-pressed="false" aria-label="CAM04 礼服岛" data-title="A03 · 婚服与礼服" data-desc="婚服模特面向入口，侧架搭配云肩和披帛。统计礼服岛周围的长停留，多人围看也无法判断某个人在看哪件。">CAM04</button>
-          <button type="button" class="spot skirt" aria-pressed="true" aria-label="CAM02 裙装区" data-title="A01 · 裙装与橱窗" data-desc="弧形橱窗陈列马面裙，斜架摆放百迭裙和齐胸裙。停留满 3 秒计入，满 60 秒另计长停留。具体哪款被拿起，另查衣架日报。">CAM02</button>
+          <button type="button" class="spot tops" aria-pressed="false" aria-label="CAM03 上装区" data-title="A02 · 上装与男装" data-desc="靠墙陈列褙子、襦衫，向内展示男款圆领袍和交领长衫。机位只计本区驻足。若通道停留偏多，先检查衣架间距。">CAM03</button>
+          <button type="button" class="spot gown" aria-pressed="false" aria-label="CAM04 礼服岛" data-title="A03 · 男女婚服与礼服" data-desc="婚服模特面向入口，侧架搭配云肩和披帛。统计礼服岛周围的长停留，多人围看也无法判断某个人在看哪件。">CAM04</button>
+          <button type="button" class="spot skirt" aria-pressed="true" aria-label="CAM02 裙装区" data-title="A01 · 女装与橱窗" data-desc="弧形橱窗陈列马面裙，斜架摆放百迭裙和齐胸裙。停留满 3 秒计入，满 60 秒另计长停留。具体哪款被拿起，另查衣架日报。">CAM02</button>
           <button type="button" class="spot door" aria-pressed="false" aria-label="CAM01 入口" data-title="E01 · 斜切入口" data-desc="入口留出缓冲区，进门可向左逛裙装或绕主岛看礼服。等人也会产生停留，不能用驻足次数代替进店人数。">CAM01</button>
         </div>
-        <div class="plan-result" aria-live="polite" aria-atomic="true"><strong>CAM02 · A01 · 裙装与橱窗</strong><p>弧形橱窗陈列马面裙，斜架摆放百迭裙和齐胸裙。停留满 3 秒计入，满 60 秒另计长停留。具体哪款被拿起，另查衣架日报。</p></div>
+        <div class="plan-result" aria-live="polite" aria-atomic="true"><strong>CAM02 · A01 · 女装与橱窗</strong><p>弧形橱窗陈列马面裙，斜架摆放百迭裙和齐胸裙。停留满 3 秒计入，满 60 秒另计长停留。具体哪款被拿起，另查衣架日报。</p></div>
         <div class="plan-note">四个机位仅模拟垂直俯视。试衣、接待、收银及独立配饰柜不设机位。采用模拟日报，未连接实物设备。</div>
       </div>
     </details>
@@ -176,6 +179,14 @@
   const panel = document.querySelector('#behavior');
   const scenes = panel.querySelectorAll('.scene button');
   const caption = panel.querySelector('.scene-caption');
+  const toggle = panel.querySelector('.scene-toggle');
+  toggle.addEventListener('click',()=>{
+    const hide = toggle.getAttribute('aria-pressed') !== 'true';
+    toggle.setAttribute('aria-pressed', String(hide));
+    toggle.textContent = hide ? '显示标记' : '隐藏标记';
+    scenes.forEach(btn=>{btn.hidden=hide});
+    caption.hidden = hide;
+  });
   scenes.forEach(btn=>btn.addEventListener('click',()=>{
     scenes.forEach(v=>v.setAttribute('aria-pressed',String(v===btn)));
     caption.querySelector('strong').textContent=btn.textContent;
