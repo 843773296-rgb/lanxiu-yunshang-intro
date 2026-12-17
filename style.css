@@ -408,3 +408,55 @@ footer .links { display: flex; gap: 24px; }
   .hitl-flow>div{padding-left:16px;padding-right:16px}
   #hitl .hitl-options button{padding:6px 8px;font-size:13px}
 }
+
+/* 首页五大 AI 场景。默认展示全部场景和指标，原生展开查看例子和统计口径。 */
+@media(min-width:1191px){.head:has(a[href="#ai-scenes"]) .nav{gap:16px}}
+@media(min-width:1041px) and (max-width:1190px){.head:has(a[href="#ai-scenes"]) .nav{gap:10px}}
+#ai-scenes{--pine:#123f38;--jade:#006750;color:#203832;scroll-margin-top:calc(14px - var(--gap))}
+#ai-scenes .eyebrow,.ai-more a{color:var(--jade)}
+#ai-scenes .sub{font-weight:400;color:#51625e}
+.ai-list{margin-top:28px;border:1px solid #d9e7e3;border-radius:var(--r-card);overflow:hidden}
+.ai-head,.ai-list summary{display:grid;grid-template-columns:194px minmax(0,1fr) 228px 24px;gap:20px;align-items:center;padding:20px 24px}
+.ai-head{padding-block:12px;background:var(--pine);color:white;font-size:14px;font-weight:500}
+.ai-list details+details{border-top:1px solid #d9e7e3}
+.ai-list summary{cursor:pointer;list-style:none;background:white}
+.ai-list summary::-webkit-details-marker{display:none}
+.ai-list summary:hover,.ai-list details[open] summary{background:#f4fbf9}
+.ai-list summary:focus-visible{outline:3px solid #b87a21;outline-offset:-4px}
+.ai-name,.ai-metrics{display:flex;align-items:center}
+.ai-name{gap:13px;font-weight:600;font-size:18px;color:var(--pine)}
+.ai-list svg{stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;color:var(--jade)}
+.ai-name svg{width:42px;height:42px;padding:10px;background:#e3f6ef;border-radius:12px;flex:none}
+.ai-problem{font-size:14px;color:#51625e;line-height:1.65}
+.ai-problem strong{display:block;text-wrap:balance;font-size:16px;font-weight:500;color:#192e28;margin-bottom:3px}
+.ai-metrics{gap:8px;flex-wrap:wrap}
+.ai-metrics span{padding:4px 10px;font-size:14px;line-height:1.6;background:#ecf7f3;color:#075b4c;border-radius:6px;white-space:nowrap}
+.ai-expand{width:22px;height:22px}
+.ai-list details[open] .ai-expand{transform:rotate(180deg)}
+.ai-more{display:grid;grid-template-columns:1.1fr 1fr 1fr;padding:0 24px 24px;gap:0;background:#f4fbf9;font-size:14px;color:#435952}
+.ai-more>div{padding:18px 24px 0 0;border-top:1px dashed #bfd6cd}
+.ai-more>div+div{padding-left:16px}
+.ai-more>div:last-child{padding-right:0}
+.ai-more h3{font-size:14px;font-weight:600;color:var(--pine);margin:0 0 5px}
+.ai-more p{margin:0;line-height:1.75}
+.ai-more a{display:inline-block;margin-top:8px;font-weight:500}
+.ai-more a:hover{text-decoration:underline}
+.ai-note{margin:12px 0 0;font-size:13px;color:#526761}
+@media(min-width:881px) and (max-width:1060px){
+  .ai-head,.ai-list summary{grid-template-columns:166px minmax(0,1fr) 208px 22px;gap:14px;padding-inline:16px}
+  .ai-name{font-size:17px;gap:10px}
+  .ai-metrics span{font-size:13px;padding-inline:8px}
+}
+@media(max-width:880px){
+  .ai-head{display:none}
+  .ai-list{margin-top:20px}
+  .ai-list summary{grid-template-columns:minmax(0,1fr) 24px;gap:12px 6px;padding:18px}
+  .ai-name{gap:10px}
+  .ai-name svg{width:36px;height:36px;padding:8px}
+  .ai-problem,.ai-metrics{grid-column:1/-1}
+  .ai-expand{grid-column:2;grid-row:1;justify-self:end}
+  .ai-metrics span{font-size:13px}
+  .ai-more{grid-template-columns:1fr;gap:14px;padding:0 18px 20px}
+  .ai-more>div{padding:14px 0 0}
+  .ai-more>div+div{padding:0;border:0}
+}
