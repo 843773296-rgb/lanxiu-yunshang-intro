@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>澜绣云裳 · 汉服定制门店的 AI 运营平台</title>
-<meta name="description" content="店里的人用大白话问，智能体去查库、按固定口径算，给出带出处的答复；要动数据时 AI 出草稿、人签字。">
+<meta name="description" content="店里的人用大白话问，智能体去查库、按固定口径算，给出带出处的答复。关键操作由人确认，执行结果可追溯。">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo-180.png">
-<link rel="stylesheet" href="style.css?v=visit-1217">
+<link rel="stylesheet" href="style.css?v=hitl-1217">
 </head>
 <body>
 
@@ -17,6 +17,7 @@
     <nav class="nav">
       <a class="on" href="index.html">首页</a>
       <a href="#features">功能</a>
+      <a href="#hitl">人机协同</a>
       <a href="#roi">成效</a>
       <a href="#arch">架构</a>
       <a href="#roles">岗位</a>
@@ -38,12 +39,13 @@
 <section class="hero">
   <div class="wrap">
     <h1>澜绣云裳</h1>
-    <p class="lead">澜绣云裳是汉服定制门店的 AI 运营平台。店里的人用大白话提问，智能体查业务库、按固定口径计算，答复带着出处回来。要改数据时，AI 只出草稿，由人签字。</p>
+    <p class="lead">澜绣云裳是汉服定制门店的 AI 运营平台。店里的人用大白话提问，智能体查业务库、按固定口径计算，答复带着出处回来。关键操作由人确认，执行结果可追溯。</p>
     <div class="actions">
       <a class="btn btn-dark" href="docs.html">查看功能文档</a>
       <a class="btn btn-line" href="#behavior">看门店采集示意</a>
     </div>
     <a class="hero-link" href="#features">看四个核心功能</a>
+    <a class="hero-link" href="#hitl">体验人机协同 →</a>
     <p class="fine">当前为演示版本：品牌为虚构，数据为模拟数据，尚未上线</p>
     <div class="looks">
       <img src="assets/look-1.jpg" alt="浅粉交领连衣长裙" width="600" height="750">
@@ -300,7 +302,7 @@
     <div class="grid4">
       <a class="mini" href="docs.html#duty"><h4>值班台</h4><p>今天还剩多少件、超时几件、最久等了多久。</p></a>
       <a class="mini" href="docs.html#fabric"><h4>面料学堂</h4><p>面料与工艺知识，可以查，也可以学。</p></a>
-      <a class="mini" href="docs.html#report"><h4>经营报告</h4><p>周报自动生成，店长看本店，总部看全部。</p></a>
+      <a class="mini" href="docs.html#report"><h4>经营报告</h4><p>助手起草经营报告，店长核对后再确认。</p></a>
       <a class="mini" href="docs.html#admin"><h4>管理后台</h4><p>客户、订单、商品、会员、审批统一记录。</p></a>
     </div>
     <div class="grid4">
@@ -311,6 +313,97 @@
     </div>
   </div>
 </section>
+
+<section class="block" id="hitl" aria-labelledby="hitl-title">
+  <div class="wrap">
+    <div class="eyebrow">人机协同 · Human-in-the-Loop（HITL）</div>
+    <h2 class="h2" id="hitl-title">AI 何时要等人确认？</h2>
+    <p class="sub">选一个门店场景，试试不同的决定会让流程走向哪里。以下为交互示意，不会写入业务系统。</p>
+    <div class="hitl-switch" role="group" aria-label="选择门店场景" hidden>
+      <button type="button" aria-pressed="true" aria-controls="case-dispatch">智能派单</button>
+      <button type="button" aria-pressed="false" aria-controls="case-report">报告审核</button>
+      <button type="button" aria-pressed="false" aria-controls="case-receipt">异常接管</button>
+    </div>
+    <div class="hitl-cases">
+      <div class="hitl-flow" id="case-dispatch" role="group" aria-label="智能派单示意">
+        <div><span>01　AI 推荐</span><h3>预约还没有负责人</h3><p>顾客没有归属导购。助手核对当班人员、预约冲突和在办任务，列出推荐人选、依据和备选人。</p></div>
+        <div class="hitl-decision"><span>02　店长决定</span><h3>这次接待交给谁？</h3><p>推荐的导购当前在办任务较少，备选导购更熟悉这类礼服。</p>
+          <div class="hitl-options" role="group" aria-label="模拟店长选择" hidden>
+            <button type="button" aria-pressed="true">采纳建议</button>
+            <button type="button" aria-pressed="false">选备选人</button>
+            <button type="button" aria-pressed="false">暂不派单</button>
+          </div>
+        </div>
+        <div class="hitl-out" aria-live="polite" aria-atomic="true"><span>03　派单结果</span>
+          <div><h3>按建议分派</h3><p>系统复核权限和任务状态。写入成功后，导购在工作台看到任务，派单记录标明店长采纳了建议。</p></div>
+          <div hidden><h3>按店长选择分派</h3><p>系统核对备选人是否在本店任职。分派成功后，同时记录原建议和实际负责人，供店长复盘。</p></div>
+          <div hidden><h3>保留在待分配池</h3><p>没有指定负责人，导购也不会收到任务。店长可以等排班明确后再查看最新建议。</p></div>
+        </div>
+      </div>
+      <div class="hitl-flow" id="case-report" role="group" aria-label="经营报告审核模板示意">
+        <div><span>01　AI 起草 · 工作流模板</span><h3>周报里的判断有依据吗？</h3><p>助手从门店记录取数，区分本周新增和当前积压，列出数据来源、待确认项和下周建议。</p></div>
+        <div class="hitl-decision"><span>02　店长核对</span><h3>保留这份稿子吗？</h3><p>如果把积压订单算成了本周新增，店长可以写明原因，要求重新整理。</p>
+          <div class="hitl-options" role="group" aria-label="模拟审核报告" hidden>
+            <button type="button" aria-pressed="true">退回重写</button>
+            <button type="button" aria-pressed="false">通过核对</button>
+            <button type="button" aria-pressed="false">数据有变</button>
+          </div>
+        </div>
+        <div class="hitl-out" aria-live="polite" aria-atomic="true"><span>03　复核结果</span>
+          <div><h3>带着意见重写</h3><p>助手按退回理由改稿，再请店长核对。初稿后最多重写三次，仍未通过就停止，不自动归档。</p></div>
+          <div hidden><h3>重新取数后保存草稿</h3><p>系统核对数据与审核时是否一致。一致才保存，正式确认报告和派发改进任务仍由人另行决定。</p></div>
+          <div hidden><h3>用新数据再审一次</h3><p>例如核对期间又有订单完成退款。原稿的审核结果不适用于新数据，助手重写后再次提交。</p></div>
+        </div>
+      </div>
+      <div class="hitl-flow" id="case-receipt" role="group" aria-label="回执异常接管示意">
+        <div><span>01　系统暂停</span><h3>点了确认，却没收到回执</h3><p>操作可能已经生效。系统将确认卡标为「核对中」，拦住相同操作的重复提交，并尝试建立人工待办。</p></div>
+        <div class="hitl-decision"><span>02　人工接管</span><h3>业务系统里有记录吗？</h3><p>处理人核对原单状态和操作记录，填写核对结论与说明。</p>
+          <div class="hitl-options" role="group" aria-label="模拟人工核对结果" hidden>
+            <button type="button" aria-pressed="true">说不清</button>
+            <button type="button" aria-pressed="false">已执行</button>
+            <button type="button" aria-pressed="false">未执行</button>
+          </div>
+        </div>
+        <div class="hitl-out" aria-live="polite" aria-atomic="true"><span>03　回写确认卡</span>
+          <div><h3>继续核对，避免重复办理</h3><p>证据不足时保留「核对中」和处理说明。等查清后再更新结论，助手不会自行重试。</p></div>
+          <div hidden><h3>标记已成功</h3><p>聊天页读取人工核对结论后更新原卡，保留处理人、时间和说明，无需再次执行。</p></div>
+          <div hidden><h3>标记未执行</h3><p>确认没有写入，原卡保留核对记录。需要再办时，先复查当前业务状态，重新发起操作。</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="hitl-rules">
+      <h3>聊天中的 36 个写操作，按风险分三级</h3>
+      <dl>
+        <div><dt>高风险 · 23 项</dt><dd><b>每次确认</b>下单、发布排班、正式确认报告。发起人须在 30 分钟内点卡，回复「好」不生效。</dd></div>
+        <div><dt>中风险 · 10 项</dt><dd><b>首次确认，可撤销授权</b>派单、改派、登记量体。按人和工具记住选择，换店或调岗后须重新确认。</dd></div>
+        <div><dt>低风险 · 3 项</dt><dd><b>直接执行，保留记录</b>保存报告草稿、保存排班草稿、标记任务完成。可查看执行参数和回执。</dd></div>
+      </dl>
+      <p>工作流里的 Agent 调用需审批的工具时，会保存进度，等待人工决定。参数改变须重新审批，24 小时无人处理则作废。</p>
+      <div class="hitl-links"><a href="docs.html#hitl">查看人工介入规则 →</a><a href="docs.html#loop">查看 Agent Loop 流程图 →</a></div>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('hitl');
+  function choose(group, panels) {
+    const buttons = [...group.querySelectorAll('button')];
+    if (buttons.length !== panels.length) return;
+    function select(index) {
+      buttons.forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === index));
+        panels[i].hidden = i !== index;
+      });
+    }
+    buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
+    select(0);
+    group.hidden = false;
+  }
+  const flows = root.querySelectorAll('.hitl-flow');
+  flows.forEach(flow => choose(flow.querySelector('.hitl-options'), flow.querySelectorAll('.hitl-out > div')));
+  choose(root.querySelector('.hitl-switch'), flows);
+})();
+</script>
 
 <section class="block" id="roi">
   <div class="wrap">
@@ -372,7 +465,7 @@
       <div class="row hd"><div></div><div>聊天机器人</div><div>澜绣云裳</div></div>
       <div class="row"><div>数字从哪来</div><div>模型自己的记忆</div><div>必须从业务库里查，查不到就说查不到</div></div>
       <div class="row"><div>规矩谁定</div><div>模型当场组织</div><div>业务口径提前定好并只写一处，AI 只负责取数</div></div>
-      <div class="row"><div>能不能改数据</div><div>不能，或者不受约束</div><div>能，但只限登记过的操作，先预演，再由人签字</div></div>
+      <div class="row"><div>能不能改数据</div><div>不能，或者不受约束</div><div>按岗位授权和风险分级执行，重要操作须人工确认</div></div>
     </div>
   </div>
 </section>
@@ -434,10 +527,10 @@
 <section class="block" id="safe">
   <div class="wrap">
     <div class="eyebrow">安全与可控</div>
-    <h2 class="h2">AI 做一半，另一半必须由人签字</h2>
+    <h2 class="h2">哪些操作有明确的业务边界？</h2>
     <div class="safe">
       <div class="box">
-        <h3>每一步留痕、能撤、能查</h3>
+        <h3>关键决定和执行回执都能查</h3>
         <ul>
           <li><b>动钱两人经手</b>：退款由店长复核、财务办结</li>
           <li><b>办结要回执</b>：系统核对那张单确实已退，才算办完</li>
